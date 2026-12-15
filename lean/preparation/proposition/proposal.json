@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does $R^3_2(D(14,14))=30$?",
+      "id": "fixed-equality",
+      "lean_fragment": "∀ coloring : SimpleGraph.TopEdgeLabeling (Fin 30) (Fin 3),\n    ∃ (omitted : Fin 3) (copy : (Bool ⊕ (Fin 14 ⊕ Fin 14)) ≃ Fin 30),\n      doubleStar.map copy.toEmbedding ≤ (coloring.labelGraph omitted)ᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tree $D(14,14)$ consists of two adjacent centres",
+      "id": "central-edge",
+      "lean_fragment": "let doubleStar : SimpleGraph (Bool ⊕ (Fin 14 ⊕ Fin 14)) :=\n    { Adj := fun u v =>\n        match u, v with\n        | .inl b, .inl d => b ≠ d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "fourteen distinct leaves attached to each centre. The two leaf sets are disjoint.",
+      "id": "leaf-sets",
+      "lean_fragment": "let doubleStar : SimpleGraph (Bool ⊕ (Fin 14 ⊕ Fin 14)) :=\n    { Adj := fun u v =>\n        match u, v with\n        | .inl b, .inl d => b ≠ d\n        | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n        | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n        | .inr _, .inr _ => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A three-colouring assigns a colour from $\\{0,1,2\\}$ to each edge of the complete graph, and colours may be unused.",
+      "id": "edge-colourings",
+      "lean_fragment": "∀ coloring : SimpleGraph.TopEdgeLabeling (Fin 30) (Fin 3),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose edges all omit one common colour",
+      "id": "common-omitted-colour",
+      "lean_fragment": "∃ (omitted : Fin 3) (copy : (Bool ⊕ (Fin 14 ⊕ Fin 14)) ≃ Fin 30),\n      doubleStar.map copy.toEmbedding ≤ (coloring.labelGraph omitted)ᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy is an ordinary subgraph and may have additional host edges among its vertices.",
+      "id": "ordinary-spanning-copy",
+      "lean_fragment": "∃ (omitted : Fin 3) (copy : (Bool ⊕ (Fin 14 ⊕ Fin 14)) ≃ Fin 30),\n      doubleStar.map copy.toEmbedding ≤ (coloring.labelGraph omitted)ᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Since the tree has thirty vertices, the order lower bound is $R^3_2(D(14,14))\\ge 30$.",
+      "id": "order-lower-bound",
+      "lean_fragment": "∃ (omitted : Fin 3) (copy : (Bool ⊕ (Fin 14 ⊕ Fin 14)) ≃ Fin 30),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove this assertion or give a three-colouring of $K_{30}$ that avoids every such copy.",
+      "id": "counterexample",
+      "lean_fragment": "∀ coloring : SimpleGraph.TopEdgeLabeling (Fin 30) (Fin 3),\n    ∃ (omitted : Fin 3) (copy : (Bool ⊕ (Fin 14 ⊕ Fin 14)) ≃ Fin 30),\n      doubleStar.map copy.toEmbedding ≤ (coloring.labelGraph omitted)ᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$R^3_2(D(14,14))=30$ 是否成立？等价地，完全图 $K_{30}$ 的每种三边染色是否都含有一个 $D(14,14)$ 副本，且有一种颜色在该副本的所有边上都未出现？请证明该断言，或给出一种避开所有此类副本的 $K_{30}$ 三边染色。",
+      "id": "fixed-equality-zh",
+      "lean_fragment": "∀ coloring : SimpleGraph.TopEdgeLabeling (Fin 30) (Fin 3),\n    ∃ (omitted : Fin 3) (copy : (Bool ⊕ (Fin 14 ⊕ Fin 14)) ≃ Fin 30),\n      doubleStar.map copy.toEmbedding ≤ (coloring.labelGraph omitted)ᶜ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-094dd3cb2aa7861e5365fcff2c0b199171609928",
+  "reading": {
+    "en": {
+      "contribution": "The question is whether every three-colouring of the edges of the thirty-vertex complete graph contains a copy of the tree whose edges all miss the same colour. Trureturing's colouring avoids such a copy on thirty-one vertices. Its restriction to thirty vertices gives a counterexample to the equality in this entry.",
+      "credit": "Amir Khamseh and Mohammad Hassan Safareh posed the question and stated the lower bound from the number of vertices. Trureturing constructed the colourings that disprove equality in the fourteen-leaf case.",
+      "motivation": "Khamseh and Safareh ask which of the remaining balanced double stars can be forced in a complete graph with just enough vertices for the tree. This entry concerns a tree with fourteen leaves at each of its two centres.",
+      "statement": "Does $R^3_2(D(14,14))=30$? Equivalently, must every three-colouring of the edges of $K_{30}$ contain a copy of $D(14,14)$ whose edges all omit one common colour? Prove this assertion or give a three-colouring of $K_{30}$ that avoids every such copy.",
+      "title": "Ramsey equality for the balanced double star with fourteen leaves at each centre"
+    },
+    "zh": {
+      "contribution": "题目询问三十阶完全图的每种三边染色是否都有一个双星副本，使其所有树边共同避开某种颜色。Trureturing 的染色在三十一阶完全图上就能避开所有此类副本。把这个染色限制到三十阶便得到本题的反例。",
+      "credit": "Amir Khamseh 与 Mohammad Hassan Safareh 提出了这个问题，并给出由顶点数得到的下界。Trureturing 构造了否定十四叶情形取等的染色。",
+      "motivation": "Khamseh 与 Safareh 询问，剩余哪些平衡双星在宿主顶点数恰好等于树的顶点数时，就能在任意三边染色下找到避色副本。本条考察两个中心各有十四片叶的双星。",
+      "statement": "$R^3_2(D(14,14))=30$ 是否成立？等价地，完全图 $K_{30}$ 的每种三边染色是否都含有一个 $D(14,14)$ 副本，且有一种颜色在该副本的所有边上都未出现？请证明该断言，或给出一种避开所有此类副本的 $K_{30}$ 三边染色。",
+      "title": "每侧十四叶的平衡双星是否达到避色拉姆齐数的阶数下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-032553-2B83-BalancedDoubleStarRamseyEqualityAtFourteenLeaves",
+  "review_scope": {
+    "boundary_cases": "双星至少需要 30 个宿主顶点，K29 及更小阶均无副本。同阶情形用双射保存所有宿主顶点，较大宿主的普通副本以单射表达。颜色全用或部分未用均在题设内。a=11 和 a=27 属于原论文 Problem 9.1 第二句列举的第二个范围，a=15 明文剔除。",
+    "correspondence": {
+      "conclusion": "待判定的肯定命题为 R^3_2(D(14,14))=30，亦即对每个 K30 的三边染色，存在一个颜色及一个普通双星副本，其全部 29 条树边避开该色。其否定由 K30 上的一种完全避开此类副本的染色给出。",
+      "correspondence": "冻结 README 第 5、28 行分别给出英文和中文等号、完全图染色命题及否证任务。第 13 行和登记的中文假设给出同一双星、三种可未用的颜色、普通副本及三十阶下界。Target 第 4–15 行定义双星，第 16–18 行依次量化任意染色、一个遗漏色和一个顶点双射，并要求全部映射树边落入该色图的补图。三十阶双星和三十阶宿主同阶，普通副本的保边单射必为双射。 https://github.com/lean4human/L4H-20261215-032553-2B83-BalancedDoubleStarRamseyEqualityAtFourteenLeaves/blob/094dd3cb2aa7861e5365fcff2c0b199171609928/README.md#L5-L32 https://github.com/lean4human/L4H-20261215-032553-2B83-BalancedDoubleStarRamseyEqualityAtFourteenLeaves/blob/094dd3cb2aa7861e5365fcff2c0b199171609928/lean/targets/proposition/Target.lean#L3-L18",
+      "definitions": "D(14,14) 由中心边及两组各 14 条悬挂边构成，有 30 个顶点、29 条边。R^3_2(G) 是使每个 K_n 的三边染色都含有某个普通 G 副本且其所有边共同缺少某色的最小 n。副本可由保边顶点单射给出。 https://arxiv.org/pdf/2612.18292v1#page=1",
+      "hypotheses": "宿主是 30 个顶点的完全简单图。任一无向边从三种颜色中取一色，颜色允许未用。叶数在两边各固定为 14。被遗漏的颜色可随染色和见证变化。",
+      "reviewer": "site-review-ZcidgCwa6uusyNGPotxVfNY9rzQnfKuCcgHv1PazqrU",
+      "scope": "原题席位只取 Problem 9.1 第二句所列范围的 a=14，树的两侧均为十四叶。论文定理 1.3 的严格下界覆盖 a∈{10,15} 或 a≥28。Trureturing 的 exists_no_spanning_copy 在 a≥6 给出同阶反例，exists_blowup_avoiding 在 a=14 给出更强的三十一阶反例。前者适用于当前固定目标，后者推出 R^3_2(D(14,14))≥32。Problem 9.1 第一句另问最小叶数。Problem 9.2 的线性超额和极限存在分别有其各自的结论。 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L127-L144",
+      "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh，《On (t−1)-chromatic Ramsey number of double stars》，arXiv:2612.18292v1，2026-12-11，第 7 页第 9 节 Problem 9.1 第二句。按原文恢复行间排版为“Decide whether $R^3_2(D(a,a))=2a+2$ in the remaining balanced cases $2\\le a\\le9$ and $a\\in\\{11,\\ldots,27\\}\\setminus\\{15\\}$.” 冻结题取其中 a=14。 https://arxiv.org/pdf/2612.18292v1#page=7"
+    },
+    "dependencies": "冻结 Lean 目标只导入 Mathlib，使用 Bool、Fin、和类型、SimpleGraph、TopEdgeLabeling、Equiv、SimpleGraph.map、子图序及补图。等号等价性的数学依赖是原文定义 1.1、双星阶数与有限上界。反例使用 Trureturing 固定的六叶见证和膨胀下界。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=3 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/SixLeafWitness.lean#L300-L374 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L120-L154",
+    "domains": "顶点域 Bool ⊕ (Fin 14 ⊕ Fin 14)，宿主域 Fin 30，颜色域 Fin 3。颜色集可经双射与原文 [3]={1,2,3} 互换。K30 的边域为 435 个无序不同端点对。a 在目标中固定为 14。",
+    "nonvacuity": "K30 有边且有 3^435 种染色。恒为颜色 0 时，可取遗漏色 1 和任一顶点双射，故存在满足染色内目标的实例。固定上游及独立逐对检查同时给出 K30 上使染色内目标为假的实例。",
+    "preparer": "site-publication-094dd3cb2aa7861e5365fcff2c0b199171609928",
+    "reviewer": "site-review-ZcidgCwa6uusyNGPotxVfNY9rzQnfKuCcgHv1PazqrU",
+    "source_sha256": "9be78094a6c2c7d45d1717580ee00bb9228a1f3cdbac5996399ea7594d71ce33",
+    "target_digest": "ee6dfd80a044cf03805f0feb699e81ce0b1426b26eba25e1b0423d239ad7949a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amir Khamseh",
+      "Mohammad Hassan Safareh"
+    ],
+    "locator": "Page seven, section nine, second sentence of Problem Nine dot One, the case with fourteen leaves at each centre",
+    "path": "README.md",
+    "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh posed the equality question and established the order lower bound. Trureturing's strict spanning excess theorem supplies a counterexample at fourteen leaves per centre.\nAmir Khamseh 与 Mohammad Hassan Safareh 提出取等问题并建立了阶数下界。Trureturing 的生成阶严格超额定理给出了每侧十四叶时的反例。",
+    "revision": "094dd3cb2aa7861e5365fcff2c0b199171609928",
+    "sha256": "9be78094a6c2c7d45d1717580ee00bb9228a1f3cdbac5996399ea7594d71ce33"
+  },
+  "source_digest": "9be78094a6c2c7d45d1717580ee00bb9228a1f3cdbac5996399ea7594d71ce33",
+  "sources": {
+    "README.md": {
+      "sha256": "9be78094a6c2c7d45d1717580ee00bb9228a1f3cdbac5996399ea7594d71ce33"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let doubleStar : SimpleGraph (Bool ⊕ (Fin 14 ⊕ Fin 14)) :=\n    { Adj := fun u v =>\n        match u, v with\n        | .inl b, .inl d => b ≠ d\n        | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n        | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n        | .inr _, .inr _ => False\n      symm := ⟨by\n        intro u v\n        rcases u with (u | (u | u)) <;> rcases v with (v | (v | v))\n        all_goals first | exact Ne.symm | exact id⟩\n      loopless := ⟨by rintro (b | (i | i)) <;> simp⟩ }\n  ∀ coloring : SimpleGraph.TopEdgeLabeling (Fin 30) (Fin 3),\n    ∃ (omitted : Fin 3) (copy : (Bool ⊕ (Fin 14 ⊕ Fin 14)) ≃ Fin 30),\n      doubleStar.map copy.toEmbedding ≤ (coloring.labelGraph omitted)ᶜ\n",
+    "state": "preparing",
+    "target_digest": "ee6dfd80a044cf03805f0feb699e81ce0b1426b26eba25e1b0423d239ad7949a"
+  },
+  "target_id": "proposition"
+}
