@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "ee6dfd80a044cf03805f0feb699e81ce0b1426b26eba25e1b0423d239ad7949a",
       "source": {
-        "revision": "a64a112f83840fb8b5f40c66e232f5ac43797c00",
+        "revision": "094dd3cb2aa7861e5365fcff2c0b199171609928",
         "path": "README.md",
-        "sha256": "67608bbc224672f02810c962ff602f5e1c30c25f1d24bed6349d1a1f04d0d69a",
+        "sha256": "9be78094a6c2c7d45d1717580ee00bb9228a1f3cdbac5996399ea7594d71ce33",
         "authors": [
           "Amir Khamseh",
           "Mohammad Hassan Safareh"
@@ -32,7 +32,7 @@
           "value": "This settles whether the order of the tree suffices to force a colour-avoiding copy at fourteen leaves per centre."
         },
         "zh": {
-          "statement": "$R^3_2(D(14,14))=30$ 是否成立？等价地，完全图 $K_{30}$ 的每种三边染色是否都含有一个 $D(14,14)$ 副本，使该副本的所有边共同避开某一种颜色？请证明该断言，或给出一种避开所有此类副本的 $K_{30}$ 三边染色。",
+          "statement": "$R^3_2(D(14,14))=30$ 是否成立？等价地，完全图 $K_{30}$ 的每种三边染色是否都含有一个 $D(14,14)$ 副本，且有一种颜色在该副本的所有边上都未出现？请证明该断言，或给出一种避开所有此类副本的 $K_{30}$ 三边染色。",
           "title": "每侧十四叶的平衡双星是否达到避色拉姆齐数的阶数下界",
           "value": "本题判定每侧十四叶时，与该树同阶的完全图能否在任意三边染色下保证一个避色副本。"
         }
